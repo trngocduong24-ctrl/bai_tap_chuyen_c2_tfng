@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Vocabulary Worksheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFDF7;--pine:#1B4332;--berry:#9B2226;--gold:#D4A373;--ink:#1f1f1f;--ok:#e3f1e6;--no:#fbe5e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Nunito,Arial,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.25}
+header{background:var(--pine);color:var(--paper);text-align:center;padding:30px 16px 24px;border-bottom:8px double var(--gold)}
+header h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem)}
+header p{margin:6px 0 0}
+main{max-width:860px;margin:auto;padding:16px}
+.who{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.who label{flex:1;min-width:200px;font-weight:800;display:flex;gap:8px}
+.who input{flex:1;border:0;border-bottom:2px dotted var(--pine);background:none;font:inherit;min-width:0}
+section{background:#fff;border:1px solid var(--gold);border-top:6px solid var(--berry);border-radius:14px;padding:18px 22px;margin:22px 0;box-shadow:0 6px 18px rgba(27,67,50,.1)}
+h2{color:var(--berry);margin:0}
+h3{color:var(--pine);border-bottom:2px dashed var(--gold);padding-bottom:4px}
+.hint{margin:2px 0;color:#555}
+.match{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
+ol{padding-left:24px;margin:0}
+.row{padding:4px 6px;border-radius:8px}
+.row select{float:right;font:inherit;border:2px solid var(--gold);border-radius:8px;background:var(--paper);width:62px}
+.meanings{list-style:lower-alpha}
+.meanings li{padding:4px 0}
+.q{border-radius:10px;padding:8px;margin:12px 0}
+.q p{margin:0 0 6px}
+.q b{color:var(--berry);text-decoration:underline}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts label{border:2px solid #e8d9c5;border-radius:10px;padding:6px 10px;cursor:pointer;background:var(--paper)}
+.opts label:has(:checked){border-color:var(--pine);background:#edf4ef;font-weight:800}
+input[type=radio]{accent-color:var(--pine)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:12px;border:2px dashed var(--pine);border-radius:12px}
+button{font:800 1rem Nunito,Arial,sans-serif;cursor:pointer;border-radius:30px;border:2px solid var(--pine);padding:8px 16px;background:var(--paper);color:var(--pine)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.blank{border:0;border-bottom:2px solid var(--pine);width:150px;max-width:100%;text-align:center;font:800 1rem Nunito,Arial,sans-serif;color:var(--pine);background:#fbf5ea}
+.fill li{padding:7px;border-radius:8px}
+.ok{background:var(--ok)!important;outline:2px solid #2d6a4f}
+.no{background:var(--no)!important;outline:2px solid var(--berry)}
+.fix{display:block;font-size:.9rem;font-weight:800;color:var(--berry);clear:both}
+.actions{text-align:center;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.primary{background:var(--berry);border-color:var(--berry);color:#fff}
+#result{display:none;text-align:center;background:var(--pine);color:#fff;border-radius:14px;padding:18px;border:4px solid var(--gold)}
+#result strong{display:block;font:800 2rem 'Playfair Display',Georgia,serif}
+footer{text-align:center;color:var(--pine);padding:10px 0 30px}
+.snow{position:fixed;top:-20px;color:#9fbdd1;pointer-events:none;animation:fall linear infinite;z-index:5}
+@keyframes fall{to{transform:translate(30px,108vh) rotate(360deg)}}
+@media(max-width:600px){.match,.opts{grid-template-columns:1fr}section{padding:14px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;font-size:11pt;line-height:1.4}
+ .snow,.actions,#result,.fix,button:not(.word){display:none!important}
+ header{background:none;color:var(--pine);padding:0 0 8px}
+ main{max-width:none;padding:0}
+ section{box-shadow:none;margin:10px 0;padding:8px 12px}
+ h2,h3{break-after:avoid;margin:6px 0}
+ .row,.q,.fill li,.bank{break-inside:avoid}
+ .match{grid-template-columns:1.15fr 1fr}
+ .opts{grid-template-columns:1fr 1fr}
+ .row select{appearance:none;border:0;border-bottom:1px solid #000;border-radius:0;background:none;text-align:center}
+ .ok,.no{background:none!important;outline:0}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>🎄 Christmas Word Workshop 🎁</h1>
+ <p>Phiếu học từ vựng Giáng Sinh · Trình độ A2–B1 ⭐</p>
+</header>
+<main>
+ <div class="who"><label>Name / Họ tên: <input></label><label>Class / Lớp: <input></label></div>
+
+ <section>
+  <h2>❄️ Part 1: Matching Vocabulary</h2>
+  <p class="hint">Nối từ với nghĩa tiếng Việt: chọn chữ cái đúng cho mỗi từ.</p>
+  <div id="part1"></div>
+ </section>
+
+ <section>
+  <h2>⭐ Part 2: Meaning in Context</h2>
+  <p class="hint">Chọn nghĩa đúng nhất của từ in đậm, gạch chân.</p>
+  <div id="part2"></div>
+ </section>
+
+ <section>
+  <h2>🎁 Part 3: Word Bank</h2>
+  <p class="hint">Bấm vào ô trống rồi bấm một từ, hoặc tự gõ từ vào ô.</p>
+  <div class="bank" id="bank"></div>
+  <ol class="fill" id="part3"></ol>
+ </section>
+
+ <div id="result" role="status"></div>
+ <div class="actions">
+  <button class="primary" onclick="check()">✅ Check Answers / Kiểm tra đáp án</button>
+  <button onclick="window.print()">🖨️ Print Worksheet / In phiếu</button>
+  <button onclick="location.reload()">🔄 Try Again / Làm lại</button>
+ </div>
+ <footer>🎄 Merry Christmas! Chúc em Giáng Sinh vui vẻ! 🎄</footer>
+</main>
+<script>
+const matching=[
+{title:"Reading 1: The Rise of Urban Micro-Forests",
+ words:["congested (adj)","innovative (adj)","native (adj)","conventional (adj)","self-sustaining (adj)","saplings (n)","disproportionate (adj)","foster (v)","obstacle (n)","prioritise (v)"],
+ means:["tự duy trì, không cần chăm sóc nhiều","trở ngại, rào cản","đông đúc, chật chội, tắc nghẽn","cây non","bản địa (có sẵn ở địa phương)","ưu tiên","sáng tạo, đổi mới","nuôi dưỡng, thúc đẩy","thông thường, truyền thống","không tương xứng"],
+ key:"cgeiadjhbf"},
+{title:"Reading 4: Why Learning a Second Language Reshapes the Brain",
+ words:["linguistic (adj)","overturn (v)","bilingual (adj)","compartments (n)","executive function (n)","suppress (v)","interference (n)","neuroplasticity (n)","decline (n)","resilience (n)"],
+ means:["kìm nén, ngăn chặn","sự suy giảm (trí nhớ/sức khỏe)","thuộc về ngôn ngữ","lật ngược, bác bỏ","khả năng phục hồi / sức bền","song ngữ (biết 2 thứ tiếng)","sự can thiệp, gây nhiễu","chức năng điều hành (của não)","các ngăn riêng biệt","tính dẻo thần kinh"],
+ key:"cdfihagjbe"}];
+const L="abcdefghij";
+
+const quiz=[
+["As metropolitan areas become increasingly <b>congested</b>...",["very quiet and empty","too crowded with people and traffic","full of tall trees","clean and modern"],1],
+["...planting a <b>dense</b> variety of native tree species in plots as small as a tennis court.",["growing far apart","very expensive","packed closely together","hard to find"],2],
+["Unlike <b>conventional</b> parks, which often require decades to mature...",["traditional and usual","brand new and rare","extremely small","completely wild"],0],
+["...commercial developers tend to <b>prioritise</b> profitable housing projects...",["stop building","put first because it is more important","forget about","give away for free"],1],
+["Modern neuroimaging techniques have <b>decisively</b> overturned that assumption.",["weakly","clearly and strongly","by accident","very slowly"],1],
+["Because a bilingual speaker's brain must continuously select the appropriate vocabulary while <b>suppressing</b> interference...",["holding back or stopping","encouraging to grow","writing down","forgetting completely"],0],
+["...<b>longitudinal</b> studies suggest it may delay the onset of age-related memory decline...",["short tests done in one day","research done over many years","studies about animals","online surveys"],1],
+["Language learning... is a lifelong investment in cognitive <b>resilience</b>.",["feeling very tired","strength to stay healthy and recover","earning a lot of money","speaking very fast"],1]];
+
+const fills=[
+["The young"," grow quickly because they have to compete for sunlight.","saplings"],
+["Working together helps"," a sense of community among neighbours.","foster"],
+["High land prices are a big"," for building new parks in the city.","obstacle"],
+["Raising children to be"," does not confuse their brains.","bilingual"],
+["New scientific scans completely"," the old myth about learning two languages.","overturn"],
+["Learning a new language may help slow down memory"," in older adults.","decline"]];
+const bank=[["foster","nuôi dưỡng"],["obstacle","trở ngại"],["saplings","cây non"],["bilingual","song ngữ"],["overturn","bác bỏ"],["decline","suy giảm"]];
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+$('#part1').innerHTML=matching.map(m=>`<h3>${m.title}</h3><div class="match">
+<ol>${m.words.map((w,i)=>`<li class="row" data-a="${m.key[i]}">${w}<select aria-label="${w}"><option value=""></option>${[...L].map(c=>`<option>${c}</option>`).join('')}</select></li>`).join('')}</ol>
+<ol class="meanings">${m.means.map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
+
+$('#part2').innerHTML=quiz.map(([s,o,a],i)=>`<div class="q" data-a="${a}"><p>${i+1}. “${s}”</p><div class="opts">${o.map((t,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${'ABCD'[j]}. ${t}</label>`).join('')}</div></div>`).join('');
+
+$('#bank').innerHTML=bank.map(([w,v])=>`<button class="word" data-w="${w}">${w} (${v})</button>`).join('');
+$('#part3').innerHTML=fills.map(([a,b,k],i)=>`<li data-a="${k}">${a} <input class="blank" aria-label="Blank ${i+1}" autocomplete="off" autocapitalize="off"> ${b}</li>`).join('');
+
+let last=$('.blank');
+$$('.blank').forEach(b=>b.onfocus=()=>last=b);
+$$('.word').forEach(w=>w.onclick=()=>{
+  last.value=w.dataset.w;
+  const next=$$('.blank').find(b=>!b.value);
+  if(next){last=next;next.focus({preventScroll:true})}
+});
+
+function mark(el,good,answer){
+  el.querySelector('.fix')?.remove();
+  el.classList.remove('ok','no');
+  el.classList.add(good?'ok':'no');
+  el.insertAdjacentHTML('beforeend',`<span class="fix">${good?'✔ Correct':'✘ Đáp án: '+answer}</span>`);
+  return good?1:0;
+}
+function check(){
+  let p1=0,p2=0,p3=0;
+  $$('.row').forEach(r=>p1+=mark(r,r.querySelector('select').value===r.dataset.a,r.dataset.a));
+  $$('.q').forEach(q=>p2+=mark(q,q.querySelector(':checked')?.value===q.dataset.a,'ABCD'[q.dataset.a]));
+  $$('.fill li').forEach(f=>p3+=mark(f,f.querySelector('input').value.trim().toLowerCase()===f.dataset.a,f.dataset.a));
+  const total=p1+p2+p3, pct=total/34;
+  const msg=pct===1?"🌟 Perfect! Santa rất tự hào về em!":pct>=.8?"🎅 Great job! Em làm tốt lắm!":pct>=.5?"🎁 Good try! Cố thêm một chút nữa nhé!":"⛄ Keep going! Xem lại đáp án rồi thử lại nhé!";
+  const r=$('#result');
+  r.innerHTML=`<strong>${total} / 34</strong>Part 1: ${p1}/20 · Part 2: ${p2}/8 · Part 3: ${p3}/6<br>${msg}<br>Merry Christmas! 🎄`;
+  r.style.display='block';
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+for(let i=0;i<22;i++){
+  const s=document.createElement('span');
+  s.className='snow';s.textContent='❄';s.setAttribute('aria-hidden','true');
+  s.style.cssText=`left:${Math.random()*96}%;font-size:${10+Math.random()*12}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
